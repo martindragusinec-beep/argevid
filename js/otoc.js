@@ -86,7 +86,8 @@ const otoc=async()=>{const cekam=setTimeout(()=>tl.dataset.stav='ceka',160);try{
 tl.addEventListener('click',otoc);
 // tažení: do strany točí, nahoru a dolů se dál roluje stránkou
 const predem=()=>nahraj().catch(()=>{});P.addEventListener('pointerenter',x=>x.pointerType==='mouse'&&predem());P.addEventListener('focusin',predem);   // prst nahrává, až když jede do strany, ať samotné rolování nestahuje data
-P.addEventListener('pointerdown',x=>{if(x.button||x.target.closest('.ot-tl')) return;tah={id:x.pointerId,x:x.clientX,x0:x.clientX,y0:x.clientY,t:x.timeStamp,jede:false};if(beh&&ma){beh=null;rych=0}});
+P.addEventListener('pointerdown',x=>{if(!x.isPrimary){tah=null;rych=0;return void P.classList.remove('ot-t')}   // druhý prst zvětšuje stránku, obal se přitom netočí
+  if(x.button||x.target.closest('.ot-tl')) return;tah={id:x.pointerId,x:x.clientX,x0:x.clientX,y0:x.clientY,t:x.timeStamp,jede:false};if(beh&&ma){beh=null;rych=0}});
 P.addEventListener('pointermove',x=>{if(!tah||x.pointerId!==tah.id) return;
   if(!tah.jede){const dx=x.clientX-tah.x0;if(Math.abs(dx)<(x.pointerType==='mouse'?3:7)) return;if(!ma) return void predem();tah.jede=true;tah.x=x.clientX;rych=0;cilM=1;P.setPointerCapture(x.pointerId);P.classList.add('ot-t')}
   const w=KR?Math.min(.9*P.clientWidth/c.sir,.86*P.clientHeight/c.vys):img.clientWidth,uh=(x.clientX-tah.x)/(c.rad*w)/RAD,dt=Math.max(1,x.timeStamp-tah.t)/1000;A+=uh;rych+=(uh/dt-rych)*Math.min(1,dt/.05);tah.x=x.clientX;tah.t=x.timeStamp;jed()});
