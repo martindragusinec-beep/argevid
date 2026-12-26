@@ -11,6 +11,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   $$('.nastup').forEach(e=>dole(e)&&nadpis(e,e)); $$('.vykoukne').forEach(e=>dole(e)&&zvire(e.closest('li')||e.parentElement,e));
   // dlaždice a karty v jedné řadě přijedou po sobě, pod sebou každá sama
   $$('.mriz,.kroky ol,.bal-mr,.postup,.cl-mr').forEach(m=>{let n=0, y=null;[...m.children].forEach(e=>{n=e.offsetTop===y?n+1:0;y=e.offsetTop;if(!dole(e)) return;e.style.setProperty('--i',n);e.classList.add('vstup');karta(e,e);e.addEventListener('transitionend',x=>x.target===e&&x.propertyName==='transform'&&!e.classList.contains('ceka')&&e.classList.remove('vstup'))})});
+  // vrstvy pod obvazem: kde prohlížeč neumí pohyb podle rolování, rozloží se jednou, až je panel vidět (styl.css)
+  {const v=document.querySelector('.vrstvy');if(v&&!CSS.supports('animation-timeline:view()')&&dole(v)) nastupuj({threshold:.55})(v.querySelector('.vr-s'),v)}
   // pes v patičce zavrtí ocasem, když se k němu dojede, a pak znovu jen na najetí myší
   const oc=document.querySelector('.pata-pes animate'); if(oc?.beginElement){const p=oc.closest('svg');let t=-1e4;const vrt=()=>{const n=performance.now();if(n-t>1400){t=n;oc.beginElement()}};new IntersectionObserver((z,io)=>{if(z[0].isIntersecting){setTimeout(vrt,250);io.disconnect()}},{threshold:.75}).observe(p);p.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&vrt())}}
 // mrknutí: proužek políček s víčky, složený z fotky, se položí přes oči. Vrátí funkci (zavřít, podržet, otevřít v ms). Políčka jsou po stejných krocích, zrychlení a zpomalení dělá čas.
@@ -19,9 +21,9 @@ const vicka=async(fotka,trida,soubor,p)=>{const s=document.createElement('span')
     o.animate(k.map(({t,n})=>({offset:Math.min(1,t/T),transform:`translateY(${-100*n/(p+1)}%)`,easing:'steps(1,jump-end)'})),T)}};
 // pes a kočka v úvodu občas mrknou: pes rychle, kočka pomalu, jak to kočky dělají, když jsou v klidu. Víčka se stáhnou až po načtení stránky.
 {const z=document.querySelector('.hero-z');if(z&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData&&z.animate) addEventListener('load',()=>setTimeout(async()=>{
-  const m=uzke.matches?'-m':'',[pes,koc]=await Promise.all([vicka(z.querySelector('.h-pes'),'h-pes','pes'+m,5),vicka(z.querySelector('.h-kocka'),'h-kocka','kocka'+m,12)]).catch(()=>[]);if(!koc) return;
+  const m=uzke.matches?'-m':'',[pes,koc,naTlacitko]=await (window.pohled?window.pohled(z,m):Promise.reject()).catch(()=>Promise.all([vicka(z.querySelector('.h-pes'),'h-pes','pes'+m,5),vicka(z.querySelector('.h-kocka'),'h-kocka','kocka'+m,12)])).catch(()=>[]);if(!koc) return;
   // pár mrknutí po příjezdu na úvod, pak klid; znovu, až když se na něj člověk vrátí
-  let cekam=[],bezi=0;const rada=[[500,()=>pes(75,55,130)],[1500,()=>koc(460,300,620)],[4600,()=>pes(75,55,130)],[4950,()=>pes(75,40,130)],[8200,()=>koc(460,260,620)],[10400,()=>pes(75,55,130)]];
+  let cekam=[],bezi=0;const rada=[[500,()=>pes(75,55,130)],[1500,()=>koc(460,300,620)],[2900,()=>naTlacitko?.()],[4600,()=>pes(75,55,130)],[4950,()=>pes(75,40,130)],[8200,()=>koc(460,260,620)],[10400,()=>pes(75,55,130)]];
   const pust=()=>{if(bezi) return;bezi=1;cekam=rada.map(([t,f],j)=>setTimeout(()=>{if(!document.hidden) f();if(j===rada.length-1) bezi=0},t))},stuj=()=>{cekam.forEach(clearTimeout);bezi=0};
   new IntersectionObserver(x=>x[0].isIntersecting?pust():stuj(),{threshold:.6}).observe(z)},900),{once:true})}
 // ukázky a karty výhod: stáhnou se, až když se k nim člověk blíží. Každá se jednou předvede a skončí na ostrém obrázku.
