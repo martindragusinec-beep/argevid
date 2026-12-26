@@ -71,7 +71,7 @@ const kresli=()=>{
   gl.viewport(0,0,pl.width,pl.height);gl.uniform4f(U.M,-l/w,-t/h,r.width/w,r.height/h);gl.uniform2f(U.d,r.width/w/pl.width,r.height/h/pl.height);gl.uniform1f(U.A,((A%360)+360)%360*RAD);gl.uniform1f(U.Z,KR?q:1);gl.uniform4f(U.K,k%N,(k+1)%N,a-k,2*Math.PI/N);
   gl.drawArrays(gl.TRIANGLES,0,3);pl.style.visibility=q?'':'hidden';img.style.opacity=q?1-q:''};
 const krok=t=>{const dt=Math.min(.05,Math.max(0,(t-minule)/1000));minule=t;let dal=false;
-  if(beh){const x=Math.min(1,(t-beh.t)/beh.ms),y=x<.5?4*x*x*x:1-(2-2*x)**3/2;A=beh.a+(beh.b-beh.a)*y;m=beh.m+(cilM-beh.m)*y;if(x<1) dal=true;else beh=null}
+  if(beh){beh.t??=t;const x=Math.min(1,(t-beh.t)/beh.ms),y=x<.5?4*x*x*x:1-(2-2*x)**3/2;A=beh.a+(beh.b-beh.a)*y;m=beh.m+(cilM-beh.m)*y;if(x<1) dal=true;else beh=null}
   else{if(!tah&&rych){A+=rych*dt;rych*=Math.exp(-dt/.34);if(Math.abs(rych)<5) rych=0;else dal=true}if(Math.abs(cilM-m)>.0008){m+=(cilM-m)*(1-Math.exp(-dt*7));dal=true}else m=cilM}
   const cq=cilM||beh?1:0;   // obrázek zhasne hned na začátku, zpátky se rozsvítí, až je krabička na svém místě
   if(q!==cq){q=KR?Math.min(1,Math.max(0,q+Math.sign(cq-q)*dt/.24)):cq;dal=true}
@@ -80,7 +80,8 @@ const jed=()=>{if(!bezi&&ma){bezi=1;minule=performance.now();requestAnimationFra
 const rozdil=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
 const otoc=async()=>{const cekam=setTimeout(()=>tl.dataset.stav='ceka',160);try{await nahraj()}catch{return}finally{clearTimeout(cekam);delete tl.dataset.stav}
   const kPredni=rozdil(A,c.zad)<90,cil=kPredni?c.pred:c.zad;let b=cil;while(b<A+20) b+=360;while(b-360>A+20) b-=360;rych=0;cilM=kPredni?0:1;
-  if(bezPohybu.matches){A=b;m=cilM;q=cilM;beh=null;kresli()}else{beh={t:performance.now(),ms:620+3.6*(b-A),a:A,b,m};minule=performance.now();jed()}
+  if(bezPohybu.matches){A=b;m=cilM;q=cilM;beh=null;kresli()}else{beh={ms:620+3.6*(b-A),a:A,b,m};   // začátek určí první snímek, po zaseknutí by performance.now() bylo napřed
+    minule=performance.now();jed()}
   hlas.textContent=kPredni?'Přední strana.':'Zadní strana: '+P.dataset.zada};
 tl.addEventListener('click',otoc);
 // tažení: do strany točí, nahoru a dolů se dál roluje stránkou

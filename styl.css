@@ -435,7 +435,7 @@ main{position:relative}
 .zb-7 .vy{--sv:min(74cqw,(100svh - 190px)*.86)}.zb-30 .vy{--sv:min(57cqw,(100svh - 190px)*.7);--cx:48cqw}
 /* obal ze všech stran (js/otoc.js): plátno leží přesně pod obrázkem, tlačítko přidá skript */
 .ot-pl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.zb-obr.ot{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.zb-obr.ot-t{cursor:grabbing}.zb-obr.ot img{-webkit-user-drag:none}
+.zb-obr.ot{cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.zb-obr.ot-t{cursor:grabbing}.zb-obr.ot img{-webkit-user-drag:none}
 .ot-tl{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:9px;height:44px;padding:0 19px 0 14px;border-radius:99px;background:#fff;color:var(--zt);font-size:var(--f6);font-weight:600;line-height:1;transition:background .2s,color .2s,transform .16s var(--kr)}
 .ot-tl[hidden]{display:none}.ot-tl:active{transform:scale(.96)}.ot-tl svg{width:24px;height:24px;transition:opacity .2s}.ot-tl[data-stav=ceka] svg{opacity:.35}
 @media (hover:hover){.ot-tl:hover{background:var(--zt);color:#fff}}
